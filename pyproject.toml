@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jmi-control"
+version = "1.0.0"
+description = "Desktop Control Board for the AI Job Market Intelligence Django project (independent supervisor)"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6-Essentials>=6.7",
+    "psutil>=6.0",
+    "platformdirs>=4.2",
+    "tomli-w>=1.0",
+    "cryptography>=43",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-qt>=4.4"]
+build = ["pyinstaller>=6.10"]
+
+[project.scripts]
+jmi-control = "jmi_control.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jmi_control*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["qt: needs a Qt platform"]
